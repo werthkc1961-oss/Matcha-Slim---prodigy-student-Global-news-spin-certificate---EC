@@ -10,11 +10,11 @@ require_once dirname(__FILE__) . '/lib.php';
 // Get POST data
 $success = '';
 $pixel_code = '';
-if ($_REQUEST['broker_redirect']) {
+if (!empty($_REQUEST['broker_redirect'])) {
     if (!(isset($_REQUEST['redirect_url']))) {
         $broker_resp = Send_Broker_Lead($_REQUEST);
         header('Content-type: application/json');
-        if (!$broker_resp['accepted']) {
+        if (empty($broker_resp['accepted'])) {
             http_response_code(400);
         }
         echo json_encode($broker_resp);
@@ -26,14 +26,14 @@ if ($_REQUEST['broker_redirect']) {
         exit();
     }
 }
-if ($_REQUEST['action'] == 'update') {
-    $name = $_REQUEST['name'];
+if (($_REQUEST['action'] ?? '') == 'update') {
+    $name = $_REQUEST['name'] ?? '';
     // name only used in the header
     unset($_REQUEST['name']);
     $data = Send_Order($_REQUEST, 'update');
     // API response. We'll render it in HTML code
     $response = json_encode($data);
-    $order_id = $data['order_id'];
+    $order_id = $data['order_id'] ?? '';
     $title = 'Updating order';
     $success_text =
 <<<EOV
@@ -43,13 +43,13 @@ if ($_REQUEST['action'] == 'update') {
             <div class="success-page__header-wrapper">
                 <div class="success-page__header-check"></div>
                 <h2 class="success-page__title">
-                    <span>$name</span>, ¡gracias por tu pedido!
+                    <span>$name</span>, obrigado pela sua encomenda!
                 </h2>
             </div>
         </div>
         <div class="success-page__body">
             <div class="success-page__body-wrapper">
-                <h3 class="success-page__text" style="text-align: center">Gracias, información guardada.</h3>
+                <h3 class="success-page__text" style="text-align: center">Obrigado, informação guardada.</h3>
             </div>
         </div>
     </div>
@@ -58,8 +58,8 @@ EOV;
 } else {
     $data = Send_Order($_REQUEST, 'create');
     $api_url_payment_key = ACLandingConfig::API_URL_PAYMENT_KEY;
-    if ($_REQUEST['payment_redirect'] and $data['code'] == 'ok' and !$data['async_save']) {
-        if (!$data['is_double']) {
+    if (!empty($_REQUEST['payment_redirect']) and ($data['code'] ?? null) == 'ok' and empty($data['async_save'])) {
+        if (empty($data['is_double'])) {
             $pixel_code = ACLandingConfig::PIXEL_CODE;
         }
         if (isset($_COOKIE["FBpixel"])) {
@@ -67,10 +67,10 @@ EOV;
         } else {
             $fb_pixel_id = null;
         }
-        $payment_resp = Get_Payment_Resp($_REQUEST, $data['esub'], $data['goods_id'], $fb_pixel_id);
-        if (!$payment_resp['error'] and $payment_resp[$api_url_payment_key]) {
-            $_REQUEST['esub'] = $data['esub'];
-            $_REQUEST['order_id'] = $data['order_id'];
+        $payment_resp = Get_Payment_Resp($_REQUEST, $data['esub'] ?? null, $data['goods_id'] ?? null, $fb_pixel_id);
+        if (empty($payment_resp['error']) and !empty($payment_resp[$api_url_payment_key])) {
+            $_REQUEST['esub'] = $data['esub'] ?? null;
+            $_REQUEST['order_id'] = $data['order_id'] ?? null;
 
             // Update order with payment response
             Send_Order($_REQUEST + $payment_resp, 'update');
@@ -92,11 +92,11 @@ EOV;
             exit();
         }
     }
-    $name = $_REQUEST['name'];
-    $phone = $_REQUEST['phone'];
+    $name = $_REQUEST['name'] ?? '';
+    $phone = $_REQUEST['phone'] ?? '';
     // API response. We'll render it in HTML code
     $response = json_encode($data);
-    $order_id = $data['order_id'];
+    $order_id = $data['order_id'] ?? '';
     $title = 'Creating order';
     $success_text =
 <<<EOV
@@ -106,38 +106,38 @@ EOV;
             <div class="success-page__header-wrapper">
                 <div class="success-page__header-check"></div>
                 <h2 class="success-page__title">
-                    <span>$name</span>, ¡gracias por tu pedido!
+                    <span>$name</span>, obrigado pela sua encomenda!
                 </h2>
                     <p class="success-page__message_success">
-                        ¡Estás en el camino correcto!
+                        Está no caminho certo!
                         <br>
-                        Tu paquete saldrá de nuestras instalaciones muy pronto. Asegúrate de haber introducido tu número de teléfono correctamente y responde la llamada de nuestro agente para confirmar los detalles.
+                        O seu pacote está quase a ser expedido. Verifique se o seu número de telefone foi inserido corretamente e atenda a chamada do nosso colaborador para confirmar os detalhes.
                     </p>
             </div>
         </div>
         <div class="success-page__body">
             <div class="success-page__body-wrapper">
-                <h3 class="success-page__text">Por favor, revisa tu información de contacto:</h3>
+                <h3 class="success-page__text">Verifique a sua informação de contacto:</h3>
                 <div class="list-info">
                     <ul class="list-info__list">
                         <li class="list-info__item">
-                            <span class="list-info__text">Teléfono: </span>
+                            <span class="list-info__text">Telefone: </span>
                             $phone
                         </li>
                     </ul>
                 </div>
                 <p class="success-page__message_fail">
                     <a class="success-page__message_fail__link" href="javascript:history.back()">
-                        Si cometiste un error, regresa y completa el formulario nuevamente.
+                        Se cometeu um erro, volte atrás e preencha novamente o formulário.
                     </a>
                 </p>
                 <h3 class="success-page__text" id="lowerH">
-                    Para agilizar el pedido, indica tu dirección de envío:
+                    Para acelerar a encomenda, preencha o seu endereço de entrega:
                 </h3>
                 <div class="form">
                     <form action="" class="success-page__form" name="update_form" id="details" method="post">
                         <div class="success-page__form__container">
-                            <label for="" class="success-page__form__label">Dirección</label>
+                            <label for="" class="success-page__form__label">Endereço</label>
                             <input class="success-page__form__input" name="address" type="text" />
                             <input type="hidden" name="order_id" value="$order_id" class="success-page__form__input">
                             <input type="hidden" name="name" value="$name" class="success-page__form__input">
@@ -153,10 +153,10 @@ EOV;
 EOV;
 }
 
-if ($data['code'] == 'ok') {
+if (($data['code'] ?? null) == 'ok') {
     // Don't render pixel if order is_double or already fired for this order
-    $pixel_cookie = 'pixel_fired_' . $data['order_id'];
-    if (!$data['is_double'] && !isset($_COOKIE[$pixel_cookie])) {
+    $pixel_cookie = 'pixel_fired_' . ($data['order_id'] ?? '');
+    if (empty($data['is_double']) && !isset($_COOKIE[$pixel_cookie])) {
         $pixel_code = ACLandingConfig::PIXEL_CODE;
         setcookie($pixel_cookie, '1', time() + 21600, '/');
     }
@@ -222,7 +222,7 @@ EOV;
 function SubmitForm() {
     var email = document.querySelector("form.success-page__form input[name=email]"),
     address = document.querySelector("form.success-page__form input[name=address]"),
-    emptyFieldsMsg = "<span style='color: red'>Correo electrónico y/o dirección requerida!</span>" +
+    emptyFieldsMsg = "<span style='color: red'>E-mail e/ou endereço necessários!</span>" +
         "<br><br>Please enter required information.",
     textElem = document.querySelector("#lowerH");
     if (address.value === "") {

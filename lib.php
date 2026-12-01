@@ -81,7 +81,10 @@ function Log_Request($model, $params, $request_url, $response)
         $fp = fopen($log_filename, 'a');
         fwrite($fp, "<?php exit(\"Access Denied\"); ?>\n");
     }
-    fwrite($fp, "Offer id: {$params['offer_id']}\nIP: {$params['ip']}\nReferer: {$params['referrer']}\nDate: {$date_now}\nRequest URL: {$request_url}\nResponse: {$response}\n\n\n=====================\n\n\n");
+    $offer_id = $params['offer_id'] ?? '';
+    $ip = $params['ip'] ?? '';
+    $referrer = $params['referrer'] ?? '';
+    fwrite($fp, "Offer id: {$offer_id}\nIP: {$ip}\nReferer: {$referrer}\nDate: {$date_now}\nRequest URL: {$request_url}\nResponse: {$response}\n\n\n=====================\n\n\n");
     fclose($fp);
 }
 
@@ -109,11 +112,13 @@ function Send_Order($request, $action)
     if ($action == 'create') {
         $method = "GET";
         $request['ip'] = isset($request['ip']) ? $request['ip'] : $_SERVER['REMOTE_ADDR'];
-        $request['base_url'] = $_SERVER['HTTP_REFERER'];
+        // null is skipped by http_build_query, so base_url is not sent when there is no referer
+        $referer = $_SERVER['HTTP_REFERER'] ?? null;
+        $request['base_url'] = $referer;
         // Failover. If JavaScript footer failed, add custom params to request, filtering out macros and empty strings.
         $request = Add_Custom_Params($request);
 
-        $landing = parse_url($_SERVER['HTTP_REFERER']);
+        $landing = $referer === null ? array() : parse_url($referer);
         if (isset($landing['query'])) {parse_str($landing['query'], $land_params);}else{$land_params = array();}
         $request_url = ACLandingConfig::API_URL . '?' . http_build_query($request + $land_params, '', '&');
     } elseif ($action == 'update') {
@@ -127,7 +132,6 @@ function Send_Order($request, $action)
             "ignore_errors" => true,
             'timeout' => 10,
             "method" => $method,
-            "header" => $_SERVER
         ),
         "ssl" => array(
             "verify_peer" => false,
@@ -280,24 +284,24 @@ function Send_Broker_Lead($request)
 
     $data = [
          'base_url' => $_SERVER['REQUEST_URI'], // or 'base_url' => 'http://my-domain.com/',
-         'referrer' => $_SERVER['HTTP_REFERER'], // or 'referrer' => 'http://my-click-site.com',
+         'referrer' => $_SERVER['HTTP_REFERER'] ?? null, // or 'referrer' => 'http://my-click-site.com',
          'first_name' => isset($request['first_name']) ? $request['first_name'] : '',
          'last_name' => isset($request['last_name']) ? $request['last_name'] : '',
          'email' => isset($request['email']) ? $request['email'] : '',
          'phone' => isset($request['phone']) ? $request['phone'] : '',
          'password' => isset($request['password']) ? $request['password'] : '',
          'country_code' => isset($request['country_code']) ? $request['country_code'] : '',
-         'esub' => $request['esub'],
+         'esub' => $request['esub'] ?? null,
          'ip' => $ip,
-         'subacc' => $request['subacc'],
-         'subacc2' => $request['subacc2'],
-         'subacc3' => $request['subacc3'],
-         'subacc4' => $request['subacc4'],
-         'utm_source' =>$request['utm_source'],
-         'utm_medium' => $request['utm_medium'],
-         'utm_term' => $request['utm_term'],
-         'utm_content' => $request['utm_content'],
-         'utm_campaign' => $request['utm_campaign'],
+         'subacc' => $request['subacc'] ?? null,
+         'subacc2' => $request['subacc2'] ?? null,
+         'subacc3' => $request['subacc3'] ?? null,
+         'subacc4' => $request['subacc4'] ?? null,
+         'utm_source' =>$request['utm_source'] ?? null,
+         'utm_medium' => $request['utm_medium'] ?? null,
+         'utm_term' => $request['utm_term'] ?? null,
+         'utm_content' => $request['utm_content'] ?? null,
+         'utm_campaign' => $request['utm_campaign'] ?? null,
          'test' => ACLandingConfig::TEST_LEAD,
         ];
 

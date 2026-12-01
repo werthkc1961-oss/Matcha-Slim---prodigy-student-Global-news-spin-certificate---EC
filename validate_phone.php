@@ -3,7 +3,7 @@ require_once dirname(__FILE__) . '/config.php';
 
 function send() {
   $request = array(
-      'phone' => $_POST['phone'],
+      'phone' => $_POST['phone'] ?? null,
       'api_key' => ACLandingConfig::API_KEY,  // добавляем апи ключ к запросу (можно взять из пп)
     );
   $request_url = ACLandingConfig::VALIDATE_PHONE;
@@ -15,14 +15,13 @@ function send() {
     CURLOPT_POST           => true,
     CURLOPT_SSL_VERIFYPEER => 0,
     CURLOPT_SSL_VERIFYHOST => 0,
-    CURLOPT_HTTPHEADER     => $_SERVER,
+    CURLOPT_HTTPHEADER     => array('Content-Type: application/x-www-form-urlencoded'),
     CURLOPT_POSTFIELDS     => http_build_query($request, '', '&'),
   ));
 
   $resp = curl_exec($ch);
   $error = curl_error($ch);
   $http_code  = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  curl_close($ch);
 
   $data = array(
     "status" => "ok"
