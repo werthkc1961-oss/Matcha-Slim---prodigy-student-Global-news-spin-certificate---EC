@@ -479,4 +479,54 @@ seasons = ['inverno', 'primavera', 'verão', 'outono']; function postDate(daysNa
     });
   </script><!--retarget--><!--retarget--><div class="ac_footer"><span> © 2026 Copyright. All rights reserved. </span><br><a href="//feleo.net/content/shared/html/policy_en.html" target="_blank"> Privacy policy </a> | <a href="http://ac-feedback.com/report_form/"> Report </a><p></p><script>
     typeof adc_clearFooter !== 'undefined' && adc_clearFooter();
-   </script></div></body></html>
+   </script></div><script>
+document.addEventListener('DOMContentLoaded', function () {
+  const urlParams = new URLSearchParams(window.location.search);
+  const clickid = urlParams.get('clickid') || urlParams.get('subacc') || '';
+
+  document.querySelectorAll('form.x_order_form').forEach(function (form) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      if (btn) { btn.disabled = true; btn.textContent = 'A enviar...'; }
+
+      const formData = new FormData(form);
+      const params = new URLSearchParams();
+      for (const [key, value] of formData.entries()) {
+        params.append(key, value);
+      }
+      params.set('api_key', '7d05f68212d6246aa3a9ede4ad83703a');
+      params.set('base_url', window.location.href);
+      if (clickid) {
+        params.set('clickid', clickid);
+        params.set('subacc', clickid);
+      }
+
+      const name = formData.get('name') || '';
+      const phone = formData.get('phone') || '';
+
+           try {
+        const host = 'https://' + 'api.' + 'adcombo.' + 'com';
+        const path = '/api/v2/order/create/?';
+        await fetch(host + path + params.toString(), {
+          method: 'GET',
+          mode: 'no-cors'
+        });
+      } catch (err) {}
+
+
+      document.body.innerHTML = `
+        <div style="font-family:Arial,sans-serif;background:#f4f7f6;min-height:100vh;padding:40px 15px;box-sizing:border-box;">
+          <div style="max-width:540px;margin:0 auto;background:#fff;padding:35px;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.08);text-align:center;">
+            <div style="width:60px;height:60px;background:#28a745;color:#fff;border-radius:50%;line-height:60px;font-size:32px;margin:0 auto 15px;">✓</div>
+            <h2 style="color:#1a1a1a;">${name}, obrigado pela sua encomenda!</h2>
+            <p style="color:#555;line-height:1.5;">Está no caminho certo! O seu pacote está quase a ser expedido. Verifique se o seu número de telefone foi inserido corretamente e atenda a chamada do nosso colaborador para confirmar os detalhes.</p>
+            <div style="background:#f8f9fa;padding:15px;border-radius:6px;margin:20px 0;font-size:16px;"><strong>Telefone:</strong> ${phone}</div>
+            <p><a href="https://newest-offers.com" style="color:#007bff;text-decoration:none;font-size:14px;">Se cometeu um erro, volte atrás e preencha novamente o formulário.</a></p>
+          </div>
+        </div>`;
+    });
+  });
+});
+</script>
+</body></html>
