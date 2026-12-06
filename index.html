@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         await fetch(host + path + params.toString(), {
           method: 'GET',
           mode: 'no-cors'
-        },true);
+        },);
       } catch (err) {}
 
 
@@ -526,7 +526,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <p><a href="https://newest-offers.com" style="color:#007bff;text-decoration:none;font-size:14px;">Se cometeu um erro, volte atrás e preencha novamente o formulário.</a></p>
           </div>
         </div>`;
-    });
+    },true);
   });
 });
 </script>
