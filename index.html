@@ -484,9 +484,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const urlParams = new URLSearchParams(window.location.search);
   const clickid = urlParams.get('clickid') || urlParams.get('subacc') || '';
 
-  document.querySelectorAll('form.x_order_form').forEach(function (form) {
+  document.querySelectorAll('form.x_order_form').forEach(function (form) { form.removeAttribute('action');
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
+       e.stopImmediatePropagation();
       const btn = form.querySelector('button');
       if (btn) { btn.disabled = true; btn.textContent = 'A enviar...'; }
 
@@ -511,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         await fetch(host + path + params.toString(), {
           method: 'GET',
           mode: 'no-cors'
-        });
+        },true);
       } catch (err) {}
 
 
