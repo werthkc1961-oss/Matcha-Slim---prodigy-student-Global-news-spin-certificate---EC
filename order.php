@@ -43,13 +43,13 @@ if (($_REQUEST['action'] ?? '') == 'update') {
             <div class="success-page__header-wrapper">
                 <div class="success-page__header-check"></div>
                 <h2 class="success-page__title">
-                    <span>$name</span>, obrigado pela sua encomenda!
+                    <span>$name</span>, hvala za vašu narudžbu!
                 </h2>
             </div>
         </div>
         <div class="success-page__body">
             <div class="success-page__body-wrapper">
-                <h3 class="success-page__text" style="text-align: center">Obrigado, informação guardada.</h3>
+                <h3 class="success-page__text" style="text-align: center">Hvala, sačuvane informacije.</h3>
             </div>
         </div>
     </div>
@@ -106,43 +106,43 @@ EOV;
             <div class="success-page__header-wrapper">
                 <div class="success-page__header-check"></div>
                 <h2 class="success-page__title">
-                    <span>$name</span>, obrigado pela sua encomenda!
+                    <span>$name</span>, hvala za vašu narudžbu!
                 </h2>
                     <p class="success-page__message_success">
-                        Está no caminho certo!
+                        Na ispravnom ste putu!
                         <br>
-                        O seu pacote está quase a ser expedido. Verifique se o seu número de telefone foi inserido corretamente e atenda a chamada do nosso colaborador para confirmar os detalhes.
+                        Vaša pošiljka je skoro na putu prema vama. Budite sigurni da ste broj telefona uneli ispravno i da se javite na poziv našeg menadžera radi utvrđivanja pojedinosti.
                     </p>
             </div>
         </div>
         <div class="success-page__body">
             <div class="success-page__body-wrapper">
-                <h3 class="success-page__text">Verifique a sua informação de contacto:</h3>
+                <h3 class="success-page__text">Proverite podatke za potvrdu:</h3>
                 <div class="list-info">
                     <ul class="list-info__list">
                         <li class="list-info__item">
-                            <span class="list-info__text">Telefone: </span>
+                            <span class="list-info__text">Telefon: </span>
                             $phone
                         </li>
                     </ul>
                 </div>
                 <p class="success-page__message_fail">
                     <a class="success-page__message_fail__link" href="javascript:history.back()">
-                        Se cometeu um erro, volte atrás e preencha novamente o formulário.
+                        Ako ste nešto pogrešili, vratite se i ponovo ispunite obrazac.
                     </a>
                 </p>
                 <h3 class="success-page__text" id="lowerH">
-                    Para acelerar a encomenda, preencha o seu endereço de entrega:
+                    Radi ubrzavanja slanja narudžbenice, unesite svoju adresu za dostavu:
                 </h3>
                 <div class="form">
                     <form action="" class="success-page__form" name="update_form" id="details" method="post">
                         <div class="success-page__form__container">
-                            <label for="" class="success-page__form__label">Endereço</label>
+                            <label for="" class="success-page__form__label">Adresa</label>
                             <input class="success-page__form__input" name="address" type="text" />
                             <input type="hidden" name="order_id" value="$order_id" class="success-page__form__input">
                             <input type="hidden" name="name" value="$name" class="success-page__form__input">
                             <input type="hidden" name="action" value="update" class="success-page__form__input">
-                            <div class="success-page__form__button" onclick="SubmitForm()"> Enviar </div>
+                            <div class="success-page__form__button" onclick="SubmitForm()"> Pošalji </div>
                         </div>
                     </form>
                 </div>
@@ -222,8 +222,8 @@ EOV;
 function SubmitForm() {
     var email = document.querySelector("form.success-page__form input[name=email]"),
     address = document.querySelector("form.success-page__form input[name=address]"),
-    emptyFieldsMsg = "<span style='color: red'>E-mail e/ou endereço necessários!</span>" +
-        "<br><br>Please enter required information.",
+    emptyFieldsMsg = "<span style='color: red'>Potrebna je e-pošta i/ili adresa!</span>" +
+        "<br><br>Molimo vas da proverite informacije koje ste uneli.",
     textElem = document.querySelector("#lowerH");
     if (address.value === "") {
         textElem.innerHTML = emptyFieldsMsg;

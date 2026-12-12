@@ -3,7 +3,7 @@ class ACLandingConfig {
     const API_URL = 'https://api.adcombo.com/api/v2/order/create/';
     const VALIDATE_PHONE = '';
     const CHECK_DUPLICATES = '';
-    const API_KEY = '7d05f68212d6246aa3a9ede4ad83703a';
+    const API_KEY = 'a06dc8dd12799f3cd739752e7211b8f6';
     const LOG_ENABLED = true;        // Log orders to orderlog.php
     const GEOIP_ENABLED = true;      // Enable GeoIP detection
     const DETECT_MOBILE = true;      // Enable mobile browser detection
