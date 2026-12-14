@@ -1,0 +1,26 @@
+{
+  "require": {
+    "php": ">=7.2.5",
+    "mobiledetect/mobiledetectlib": "^2.8.47",
+    "geoip2/geoip2": "~2.13",
+    "ext-json": "*"
+  },
+  "config": {
+    "platform": {
+      "php": "7.2.5"
+    },
+    "platform-check": "php-only",
+    "optimize-autoloader": true
+  },
+  "scripts": {
+    "geoip-update": [
+      "curl http://geolite.maxmind.com/download/geoip/database/GeoLite2-Country.mmdb.gz | gunzip > GeoLite2-Country.mmdb"
+    ],
+    "post-install-cmd": [
+      "rm -rf vendor/maxmind/web-service-common/dev-bin"
+    ],
+    "post-update-cmd": [
+      "rm -rf vendor/maxmind/web-service-common/dev-bin"
+    ]
+  }
+}
