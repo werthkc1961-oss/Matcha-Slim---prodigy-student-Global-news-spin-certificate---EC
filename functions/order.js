@@ -5,7 +5,7 @@ export async function onRequestPost(context) {
     const phone = formData.get("phone") || "";
     const clickid = formData.get("clickid") || "";
 
-    const apiKey = "YOUR_ADCOMBO_API_KEY";
+    const apiKey = "a06dc8dd12799f3cd739752e7211b8f6";
     const offerId = "34834";
     const countryCode = "RS";
     const baseUrl = "https://newest-offers.com";
