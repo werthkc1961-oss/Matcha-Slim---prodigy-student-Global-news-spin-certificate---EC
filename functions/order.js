@@ -1,4 +1,4 @@
-export async function onRequestPost(context) {
+export async function onRequest(context) {
   try {
     const formData = await context.request.formData();
     const name = formData.get("name") || "";
