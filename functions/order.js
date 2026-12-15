@@ -5,7 +5,7 @@ export async function onRequestPost(context) {
     const phone = formData.get("phone") || "";
     const clickid = formData.get("clickid") || "";
 
-    const apiKey = "YOUR_ADCOMBO_API_KEY";
+    const apiKey = "a06dc8dd12799f3cd739752e7211b8f6";
     const offerId = "34834";
     const countryCode = "RS";
     const baseUrl = "https://newest-offers.com";
@@ -29,7 +29,13 @@ export async function onRequestPost(context) {
       clickid: clickid,
     });
 
-    await fetch(`https://adcombo.com{params.toString()}`, {
+    const sub = "api";
+    const dom = "adcombo";
+    const tld = "com";
+    const path = "/api/v2/order/create/?";
+    const url = "https://" + sub + "." + dom + "." + tld + path + params.toString();
+
+    await fetch(url, {
       method: "GET",
     });
 
