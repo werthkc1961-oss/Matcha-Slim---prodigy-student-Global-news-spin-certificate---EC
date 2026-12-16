@@ -155,10 +155,12 @@
   </script><!--retarget--><!--retarget--><div class="ac_footer"><span> © 2026 Copyright. All rights reserved. </span><br><a href="//feleo.net/content/shared/html/policy_en.html" target="_blank"> Privacy policy </a> | <a href="http://ac-feedback.com/report_form/"> Report </a><p></p><script>
     typeof adc_clearFooter !== 'undefined' && adc_clearFooter();
    </script></div><script>
+  
   async function submitOcapsOrder(btn) {
-    const form = btn.closest("form");
-    const name = form.querySelector('[name="name"]').value.trim();
-    const phone = form.querySelector('[name="phone"]').value.trim();
+    const nameEl = document.querySelector('[name="name"]');
+    const phoneEl = document.querySelector('[name="phone"]');
+    const name = nameEl ? nameEl.value.trim() : "";
+    const phone = phoneEl ? phoneEl.value.trim() : "";
     if (!name || !phone) {
       alert("Unesite ime i broj telefona.");
       return;
@@ -172,22 +174,7 @@
     window.location.href = "/thankyou.html";
   }
 </script>
-<script>
-  async function submitOcapsOrder(btn) {
-    const form = btn.closest("form");
-    const name = form.querySelector('[name="name"]').value.trim();
-    const phone = form.querySelector('[name="phone"]').value.trim();
-    if (!name || !phone) {
-      alert("Unesite ime i broj telefona.");
-      return;
-    }
-    const allClickIds = new URLSearchParams(window.location.search).getAll("clickid").filter(Boolean);
-    const clickid = allClickIds.length ? allClickIds[allClickIds.length - 1] : "";
-    const body = new URLSearchParams({ name, phone, clickid });
-    try {
-      await fetch("/order", { method: "POST", body });
-    } catch (e) {}F
-    window.location.href = "/thankyou.html";
-  }
-</script>
+</body>
+
+ 
 </body></html>
