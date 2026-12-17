@@ -33,13 +33,18 @@ export default {
           clickid: clickid,
         });
 
-        const adcomboUrl =
-          "https://adcombo.com?" + params.toString();
+        const sub = "api";
+        const dom = "adcombo";
+        const tld = "com";
+        const path = "/api/v2/order/create/?";
+        const adcomboUrl = "https://" + sub + "." + dom + "." + tld + path + params.toString();
 
-        await fetch(adcomboUrl, { method: "GET" });
-      } catch (err) {}
-
-      return Response.redirect(new URL("/thankyou.html", request.url).toString(), 302);
+        const res = await fetch(adcomboUrl, { method: "GET" });
+        const reply = await res.text();
+        return new Response("CLICKID=" + clickid + " | REPLY=" + reply, { status: 200 });
+      } catch (err) {
+        return new Response("ERR=" + err.message, { status: 200 });
+      }
     }
 
     return env.ASSETS.fetch(request);
