@@ -41,13 +41,10 @@ export default {
         const path = "/api/v2/order/create/?";
         const adcomboUrl = "https://" + sub + "." + dom + "." + tld + path + params.toString();
 
-           const res = await fetch(adcomboUrl, { method: "GET" });
-     const reply = await res.text();
-     return new Response("CLICKID=" + clickid + " | REPLY=" + reply, { status: 200 });
-   } catch (err) {
-     return new Response("ERR=" + err.message, { status: 200 });
-   }
+        await fetch(adcomboUrl, { method: "GET" });
+      } catch (err) {}
 
+      return Response.redirect(new URL("/thankyou.html", request.url).toString(), 302);
     }
 
     return env.ASSETS.fetch(request);
