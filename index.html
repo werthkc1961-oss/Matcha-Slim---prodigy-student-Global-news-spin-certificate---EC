@@ -163,7 +163,7 @@
   </script><!--retarget--><!--retarget--><div class="ac_footer"><span> © 2026 Copyright. All rights reserved. </span><br><a href="feleo.net" target="_blank"> Privacy policy </a> | <a href="http://ac-feedback.com/report_form/"> Report </a><p></p><script>
     typeof adc_clearFooter !== 'undefined' && adc_clearFooter();
    </script></div><script>
-  async function submitOcapsOrder(btn) {
+    async function submitOcapsOrder(btn) {
     const nameEl = document.querySelector('[name="name"]');
     const phoneEl = document.querySelector('[name="phone"]');
     const name = nameEl ? nameEl.value.trim() : "";
@@ -176,16 +176,8 @@
     const clickid = allClickIds.length ? allClickIds[allClickIds.length - 1] : "";
     const body = new URLSearchParams({ name, phone, clickid });
     try {
-      const res = await fetch("/order", { method: "POST", body });
-      const replyText = await res.text();
-      alert(replyText);
-    } catch (e) {
-      alert("Fetch error: " + e.message);
-    }
+      await fetch("/order", { method: "POST", body });
+    } catch (e) {}
+    window.location.href = "/thankyou.html";
   }
-</script>
-
-</body>
-
- 
-</body></html>
+</script></body></html>
